@@ -1,3 +1,21 @@
+# McIntosh’s Conjecture on the Absence of Super-Wolstenholme Primes
+
+## Original statement
+
+For every prime $p$, the following holds.
+
+$$\binom{2p-1}{p-1}\not\equiv 1 \pmod{p^5}$$
+
+## Source or original work
+
+Richard J. McIntosh. On the converse of Wolstenholme’s Theorem. Acta Arithmetica 71(4), 381–389 (1995). DOI 10.4064/aa-71-4-381-389. Section 4, printed page 387 (PDF page 7).
+
+## Definitions and assumptions
+
+The variable $p$ is a prime natural number.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
