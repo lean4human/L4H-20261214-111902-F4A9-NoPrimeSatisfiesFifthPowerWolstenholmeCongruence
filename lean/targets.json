@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-111902-F4A9-NoPrimeSatisfiesFifthPowerWolstenholmeCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d0708ae100661f76b67b5da4a3f0a307f9c0f0489de348ff5ba6e9be709a67b0",
+      "source": {
+        "revision": "11a71de3fbcdaa88ed031e102f467e3e0690bc4b",
+        "path": "README.md",
+        "sha256": "3d0d5c21161aaf9638fc4b3e36892a4dfb412745d1fba40341df31df886e3e65",
+        "authors": [
+          "Richard J. McIntosh"
+        ],
+        "locator": "Section 4, printed page 387 (PDF page 7), just after the infinitude heuristic. The displayed fifth-power congruence is followed by “We conjecture that there are none.”",
+        "prior_credit": "McIntosh proposed the conjecture and described a heuristic in 1995. Booker, Hathi, Mossinghoff, and Trudgian narrowed the candidates below one hundred billion to two via the fourth-power search. Direct fifth-power residue computations exclude both."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every prime $p$, the following holds.\n\n$$\\binom{2p-1}{p-1}\\not\\equiv 1 \\pmod{p^5}$$",
+          "title": "McIntosh’s Conjecture on the Absence of Super-Wolstenholme Primes",
+          "value": "Wolstenholme’s theorem gives a binomial congruence modulo the cube of a prime. This conjecture asks whether the congruence can hold modulo the fifth power for any prime."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$，下式成立。\n\n$$\\binom{2p-1}{p-1}\\not\\equiv 1 \\pmod{p^5}$$",
+          "title": "McIntosh 的 Wolstenholme 五次幂同余无素数解猜想",
+          "value": "Wolstenholme 定理给出模素数三次幂的二项式系数同余。本题要确定这条同余能否在任一素数处加强到模五次幂。"
+        }
+      }
+    }
+  }
 }
