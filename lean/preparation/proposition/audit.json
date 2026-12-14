@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=2 与 p=3 分别得到 3 模 32 和 10 模 243，均不余 1。自然数减法在这两个最小素数处照常计算。",
+      "clause": "en-statement",
+      "conclusion": "原文对正向同余断言无解，冻结英语用不同余写出其逐个素数的形式。Lean 的 ¬ 修饰完整 Nat.ModEq。",
+      "definitions": "二项式上项 2p−1 和下项 p−1 按原序交给 Nat.choose。Nat.ModEq 的第一参数 p ^ 5 是模数，末参数 1 是比较值。",
+      "dependencies": "Mathlib 提供自然数同余与二项式系数。声明内没有假设 Wolstenholme 商随机，也没有依赖调和和或 Bernoulli 判据。",
+      "hypotheses": "英文句首只有素性要求。Lean 没有令 p 预先是四次幂的解，因而量词直接覆盖全体素数。",
+      "nonvacuity": "素性守卫可由 p=2 实际满足。目标必须排除每个素数的同余，其逻辑否定可由一个带素性证明的同余见证导出。",
+      "quantifiers": "For every prime 的量词作用于下方整条不同余。Lean 的 ∀ p : ℕ 绑定同一个 p，Nat.Prime p → 将结论限于素数。",
+      "scope_and_credit": "本条对应 McIntosh 印本第 387 页的五次幂无解句。前段模 p⁴ 的无限性猜想以同余的正例为对象，属于清单主项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 和 1 的素性前件为假，2 和 3 的前件为真。两个最小素数分别用 C(3,1)=3 和 C(5,2)=10 验算后件。",
+      "clause": "en-assumptions",
+      "conclusion": "素性是蕴含的前件。同余失败是后件，此英文假设没有把所问的不同余提前作为输入。",
+      "definitions": "prime natural number 逐项对应 ℕ 与 Nat.Prime。素性推出 p≥2，故 2*p−1 与 p−1 的自然数表达没有截断歧义。",
+      "dependencies": "该域与守卫只要求 Mathlib 的自然数及素性定义。无需先计算 Bernoulli 数，也无需引入 p≥5 的商。",
+      "hypotheses": "假设把 p 限在自然素数。印本的 p≥5 是定义 Wolstenholme 商时的范围，猜想句仍只称满足五次幂同余的素数。",
+      "nonvacuity": "2、3、5 都可作为前件的实际例子。完全否证还需要某个素数本身满足模五次幂的同余。",
+      "quantifiers": "The variable p 指前一题面中被全称量化的同一变量。Lean 把自然数域及素性条件写在闭合命题的最外层。",
+      "scope_and_credit": "McIntosh 使用 primes p 表达本条假设。Jones 的逆命题量化合数 n。在该命题的平方特例，p 是 n 的素数平方根。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "代入 2 和 3 得到同余比较 3 与 1（模 32）和 10 与 1（模 243），严格保留全素数边界。",
+      "clause": "zh-statement",
+      "conclusion": "中文显示的关系为不与 1 同余。若某素数的余数为 1，即可把其素性及同余代入假设的全称命题得矛盾。",
+      "definitions": "实际中文显示的二项式上项为 2p−1，下项为 p−1。模数指数 5 出现在 p 上，Nat.ModEq 的第一参数表达这一模数。",
+      "dependencies": "用固定 KaTeX 0.19.1 实测中文原串成功渲染，否定同余关系和五次幂均保留。Lean 的命题仅依赖 Mathlib 的算术定义。",
+      "hypotheses": "「对每个素数」未引入奇素数或下界门槛，也没有把合数或额外参数带进目标。Lean 使用同样的自然素数限制。",
+      "nonvacuity": "p=2 已满足素性限制，余数计算确实比较两个不同余数。该实例验证一个分支，量词仍需要处理其他素数。",
+      "quantifiers": "「对每个素数」将 p 全称绑定至整个显示公式结束。Lean 的素性前件和中文的量词限制指向同一集合。",
+      "scope_and_credit": "中文复述印本第 387 页 McIntosh 的无解猜想。Bachmann 的无限多个四次幂失败例只覆盖本条的一个无限子集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0、1 及合数不满足素性。2、3 通过前件，由余数 3 和 10 分别验证其后件。",
+      "clause": "zh-assumptions",
+      "conclusion": "在这些假设下判定的是 C(2p−1,p−1) 模 p⁵ 是否不同于 1。若一个合数给出同余，仍需素性前件才能用于否证。",
+      "definitions": "「自然数，且为素数」由类型 ℕ 和谓词 Nat.Prime 共同表达。p 的模五次幂因此恒为正整数。",
+      "dependencies": "素性由 Mathlib 提供，冻结目标无需另从固定上游模块复制带 p>7 门槛的 IsWolstenholmePrime。",
+      "hypotheses": "本条只规定变量的域与素性。原文对 p≥5 定义 Wolstenholme 商的技术条件未加到中文假设或 Lean 守卫上。",
+      "nonvacuity": "最小素数 2 与 3 都能代入全称命题。原刊的无解指同余的解集为空，素数域本身含有这些实际元素。",
+      "quantifiers": "中文假设中的变量 p 回指题面的全称量词。Lean 本体以 ∀ p : ℕ 绑定该变量，未留自由参数。",
+      "scope_and_credit": "这个素数域来自 McIntosh 第 387 页五次幂陈述。原刊另述合数 n=p² 时推出 p 的模六次幂条件，方向由合数同余到素数同余。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b168af880b550d4e76a142d33772c5d6cca500ece9554b61bc33f1885f718771",
+  "repository": "lean4human/L4H-20261214-111902-F4A9-NoPrimeSatisfiesFifthPowerWolstenholmeCongruence",
+  "reviewer_operation": "site-review-4j53qj2Ifib84g_qgDaNBWOflz951LozHtwTimFSOdc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核对 Acta Arithmetica 71(4), 381–389（1995）印本第 387 页（PDF 第 7 页）的页图及文字。Richard J. McIntosh 先写 “A similar argument suggests that there are at most finitely many primes p satisfying”，陈列 C(2p−1,p−1) ≡ 1 (mod p⁵)，再写 “We conjecture that there are none.” 先前一句给出有限性的启发式。紧接的 none 指该同余的素数解集为空。冻结稿的两种语言和 Lean 完整保留这一量词、指数和方向。原刊第 381 页将合数 n 的模 n³ 逆命题归于 J. P. Jones。第 387 页的 n=p² 段只给出模 p⁶ 的必要条件。因为 p⁵ 整除 p⁶，本题若成立就排除该平方分支，而五次幂的一个反例本身尚不能给出合数反例。 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7\n\n同 revision 管理快照登记为 open-question，首条引文为 original-conjecture，作者、1995 年和第 4 节定位与原刊一致。数论、素数、模算术、研究论文、猜想及经典名题标签与条目相符。原文把四次幂的无限性与五次幂的无解分别提出。固定清单 1103-032 的主项是前者，本题是明确单列的后者。Meštrović 的 arXiv:1108.1174v1 第 3 页在 Remark 1.6 前逐式重述五次幂猜想并归功 McIntosh。 https://arxiv.org/pdf/1108.1174v1#page=3\n\nBooker、Hathi、Mossinghoff 和 Trudgian 的期刊书目是 The Ramanujan Journal 58(3), 913–941（2022），DOI 10.1007/s11139-021-00438-3。实际链接是 2022-03-27 的 arXiv:2101.11157v2，其第 4 页记为 McIntosh 的猜想，故支持该日期的 open-as-of。式 (1.1)、定理 1.1 与第 3.3 节覆盖 p<10¹¹ 的四次幂候选。因 p⁴ 整除 p⁵，四次幂搜索留下 16843 和 2124679，再用 C(2p−1,p−1)=∏(p+k)/∏k（1≤k≤p−1）及分母的模逆独立复算，两候选模 p⁵ 的最小非负余数依次为 267428775549681894924 和 33102388482153131789208640376695。加上 p=2、3 的边界核算，排除 p<10¹¹ 的全部素数。有限搜索的归功来自该论文，五次幂排除另有直接计算。 https://arxiv.org/pdf/2101.11157v2#page=4\n\nBachmann 的 arXiv:2612.09531v1 第 1 页主定理覆盖无穷多个 p≥5，其 C(2p,p) 模 p⁴ 不余 2。恒等式 C(2p,p)=2C(2p−1,p−1) 与 2 在模 p⁴ 的可逆性给出同一批素数也不满足本题的五次幂同余。该引文作为相关工作支持一个无限子集，仍留有四次幂成立的素数范围。它与四次幂正向同余解集是否无限也可同时成立。 https://arxiv.org/pdf/2612.09531v1#page=1\n\n固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 WolstenholmePrime.lean 文件头为 Apache-2.0。第 39–41 行为模 p³ 的 Wolstenholme 定理。第 47–65 行的 p>7 谓词和两个固定个案用模 p⁴。第 90–92 行的四次幂无穷性声明仍有 sorry。该固定文件无模 p⁵ 无解的证明或否证声明。所核材料尚未提供完整外部解答，也没有可登记为 written-proof 或 prior-solution 的本题成果。固定源码的许可证适用于该源码。本站认定 proved 或 disproved 需正式验证同一冻结目标的证明或否定并取得对应验收回执。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/WolstenholmePrime.lean",
+  "source_digest": "a1813468b4c79e66b7494c623988658020b0806b280b1b3a0b94bd4e9c9f1ef0",
+  "target_id": "proposition"
+}

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p$, the following holds.\n\n$$\\binom{2p-1}{p-1}\\not\\equiv 1 \\pmod{p^5}$$",
+      "id": "en-statement",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → ¬ Nat.ModEq (p ^ 5) (Nat.choose (2 * p - 1) (p - 1)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $p$ is a prime natural number.",
+      "id": "en-assumptions",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个素数 $p$，下式成立。\n\n$$\\binom{2p-1}{p-1}\\not\\equiv 1 \\pmod{p^5}$$",
+      "id": "zh-statement",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → ¬ Nat.ModEq (p ^ 5) (Nat.choose (2 * p - 1) (p - 1)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "变量 $p$ 是自然数，且为素数。",
+      "id": "zh-assumptions",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b475ecc573250e979a472b27dcd5e54530a92d6",
+  "reading": {
+    "en": {
+      "contribution": "A proof would exclude the fifth-power congruence at every prime. A disproof can exhibit a single prime for which the congruence holds.",
+      "credit": "Richard J. McIntosh proposed the conjecture in 1995. Andrew R. Booker, Shehzad Hathi, Michael J. Mossinghoff, and Timothy S. Trudgian established the fourth-power candidate list below one hundred billion. Direct fifth-power computations rule out both candidates. Henrik Bachmann proved that infinitely many primes fail the fourth-power congruence.",
+      "motivation": "Wolstenholme’s theorem gives a binomial congruence modulo the cube of every prime at least five. McIntosh asked whether the same binomial coefficient can be congruent to one modulo the fifth power of any prime.",
+      "statement": "For every prime $p$, the following holds.\n\n$$\\binom{2p-1}{p-1}\\not\\equiv 1 \\pmod{p^5}$$",
+      "title": "McIntosh’s Conjecture on the Absence of Super-Wolstenholme Primes"
+    },
+    "zh": {
+      "contribution": "证明需要排除每个素数处的五次幂同余。否证只需给出一个满足同余的素数。",
+      "credit": "Richard J. McIntosh 于 1995 年提出猜想。Andrew R. Booker、Shehzad Hathi、Michael J. Mossinghoff 和 Timothy S. Trudgian 将一千亿以下的四次幂候选确定为两个。直接计算五次幂余数排除了这两个候选。Henrik Bachmann 证明模四次幂同余在无穷多个素数处不成立。",
+      "motivation": "Wolstenholme 定理给出对每个不小于五的素数成立的模三次幂二项式同余。McIntosh 进一步问，同一个二项式系数能否在某个素数处模五次幂与一同余。",
+      "statement": "对每个素数 $p$，下式成立。\n\n$$\\binom{2p-1}{p-1}\\not\\equiv 1 \\pmod{p^5}$$",
+      "title": "McIntosh 的 Wolstenholme 五次幂同余无素数解猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-111902-F4A9-NoPrimeSatisfiesFifthPowerWolstenholmeCongruence",
+  "review_scope": {
+    "boundary_cases": "p=2 时 C(3,1)=3，模 32 余 3。p=3 时 C(5,2)=10，模 243 余 10。这两个素数均满足目标，所以全素数陈述也与仅对素数 p ≥ 5 的对应陈述等价。",
+    "correspondence": {
+      "conclusion": "否定符号作用在整个五次幂同余上。证明方向对每个素数给出不同余。给出一个素数及其同余证明即可构造目标的否定。",
+      "correspondence": "英文每个素数和中文对每个素数对应同一全称量词。KaTeX 在两种语言中把二项式的上、下项分别渲染为 2p−1 和 p−1，将不同余符号按否定关系渲染，模数保留指数 5。",
+      "definitions": "Nat.choose 是自然数二项式系数。Nat.ModEq 的模数参数为 p 的五次幂，后两参数为 C(2p−1,p−1) 和 1。同余表示二者除以该模数后余数相同。",
+      "hypotheses": "对自然数 p 以 Nat.Prime p 限制结论。原文 p ≥ 5 属于 Wolstenholme 商及三次幂定理的语境。五次幂猜想在相邻原句直接说 primes p。",
+      "reviewer": "site-review-4j53qj2Ifib84g_qgDaNBWOflz951LozHtwTimFSOdc",
+      "scope": "本题承载五次幂无解猜想。同页另问满足模 p⁴ 的素数是否无限。Jones 逆命题问满足模 n³ 的合数 n 是否存在。若这样的合数取 n=p²，原刊给出素数 p 满足模 p⁶ 的必要条件。证明本题可排除该素数平方分支。",
+      "source_statement": "McIntosh 1995 年原刊第 4 节印本第 387 页（PDF 第 7 页）在正向陈列式 C(2p−1,p−1) ≡ 1 (mod p⁵) 后逐字写道 “We conjecture that there are none.” 前句以 “primes p satisfying” 引入该式。 https://www.impan.pl/shop/publication/transaction/download/product/108561?download.pdf#page=7"
+    },
+    "dependencies": "冻结声明从 Mathlib 取用 ℕ、Nat.Prime、Nat.choose 与 Nat.ModEq。原文启发式、四次幂谓词及数值搜索均未成为 Lean 假设。本站的目标准入与证明结论分别以同一冻结目标的正式验证回执为准。",
+    "domains": "变量 p 的域为 ℕ，素性守卫保证 p ≥ 2，因此两个自然数减法都等于通常的非负整数相减。复合数与 0、1 不进入同余断言。",
+    "nonvacuity": "2 和 3 都满足素性前提，分别实际触发结论。16843 和 2124679 通过四次幂同余，作为五次幂的实际候选仍须另外计算。",
+    "preparer": "site-publication-7b475ecc573250e979a472b27dcd5e54530a92d6",
+    "reviewer": "site-review-4j53qj2Ifib84g_qgDaNBWOflz951LozHtwTimFSOdc",
+    "source_sha256": "a1813468b4c79e66b7494c623988658020b0806b280b1b3a0b94bd4e9c9f1ef0",
+    "target_digest": "d0708ae100661f76b67b5da4a3f0a307f9c0f0489de348ff5ba6e9be709a67b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. McIntosh"
+    ],
+    "locator": "Section 4, printed page 387 (PDF page 7), just after the infinitude heuristic. The displayed fifth-power congruence is followed by “We conjecture that there are none.”",
+    "path": "README.md",
+    "prior_credit": "McIntosh proposed the conjecture and described a heuristic in 1995. Booker, Hathi, Mossinghoff, and Trudgian narrowed the candidates below one hundred billion to two via the fourth-power search. Direct fifth-power residue computations exclude both.",
+    "revision": "7b475ecc573250e979a472b27dcd5e54530a92d6",
+    "sha256": "a1813468b4c79e66b7494c623988658020b0806b280b1b3a0b94bd4e9c9f1ef0"
+  },
+  "source_digest": "a1813468b4c79e66b7494c623988658020b0806b280b1b3a0b94bd4e9c9f1ef0",
+  "sources": {
+    "README.md": {
+      "sha256": "a1813468b4c79e66b7494c623988658020b0806b280b1b3a0b94bd4e9c9f1ef0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ p : ℕ, Nat.Prime p → ¬ Nat.ModEq (p ^ 5) (Nat.choose (2 * p - 1) (p - 1)) 1\n)\n",
+    "state": "preparing",
+    "target_digest": "d0708ae100661f76b67b5da4a3f0a307f9c0f0489de348ff5ba6e9be709a67b0"
+  },
+  "target_id": "proposition"
+}
